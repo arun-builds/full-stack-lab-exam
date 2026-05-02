@@ -9,8 +9,8 @@ export const generateShortUrl = async (req, res) => {
             return res.json("utl doesnt exist")
         }
         const shortUrl = generateRandomId()
-        const doc = await Url.create({ longUrl, shortUrl })
-        return res.json(doc)
+        const res = await Url.create({ longUrl, shortUrl })
+        return res.json(res)
     } catch (e) {
         console.error("Internal Server error", e)
         return res.status(500).json("Internal server error")
